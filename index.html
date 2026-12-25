@@ -22,7 +22,7 @@
 			<section class="intro-line">
 				<div><p class="eyebrow"><span class="pulse"></span> SYSTEM ONLINE <span class="separator">/</span> DEVELOPER PROFILE</p>
 				<h1>SOFTWARE <span>ENGINEER</span></h1>
-				<p class="compensation">TARGET COMPENSATION <strong>CA$75,000 CAD / YEAR</strong></p>
+				<p class="compensation">TARGET COMPENSATION <strong>CA$100,000 CAD / YEAR</strong></p>
 				<p class="intro-copy">Building reliable software and continuously expanding technical expertise across full-stack development, cloud, and application security.</p></div>
 			<div class="system-id"><span>PROFILE ID</span><b>YN-2019</b><span>CLASS</span><b class="cyan">FULL-STACK DEVELOPER</b></div>
 			</section>
@@ -36,19 +36,76 @@
 					<span class="card-action">OPEN HACK THE BOX <b>↗</b></span>
 				</a>
 
-				<article class="status-card resume">
-					<div class="card-head"><span class="card-icon">▤</span><span class="card-state">RESUME SNAPSHOT <i></i></span></div>
-					<p class="eyebrow">SOFTWARE DEVELOPER</p><h2>YORICK <strong>NIYONKURU</strong></h2>
+				<article class="status-card resume" aria-labelledby="resume-name">
+					<div class="card-head"><span class="card-icon">▤</span><span class="card-state">TAILORED RESUME <i></i></span></div>
+					<p class="eyebrow" id="resume-focus">SECURITY ENGINEER</p><h2 id="resume-name">YORICK <strong>NIYONKURU</strong></h2>
 					<p class="resume-contact">Montreal, QC <span>·</span> <a href="mailto:yorick1125@gmail.com">yorick1125@gmail.com</a></p>
-					<p class="resume-summary">Results-oriented software developer experienced in scalable cloud management, high-performance REST APIs, Proxmox virtualization, MEAN stack, and secure payment integrations.</p>
-					<div class="resume-section"><p class="eyebrow">TECHNICAL SKILLS</p><p class="resume-skills"><b>Languages</b> C++, TypeScript, Python, C#<br><b>Stack</b> MongoDB, Express, Angular, Node, ASP.NET<br><b>Tools</b> Linux, Git, Jira, Docker, PowerShell, Proxmox</p></div>
-					<div class="resume-section"><p class="eyebrow">EXPERIENCE <span>· THREE MOST RECENT</span></p>
-						<div class="resume-entry"><div class="resume-role"><strong>Full Stack Cloud Developer</strong><time>May 2024–Present</time></div><p class="resume-org">Oriso Solutions · IC3</p><p>Built Proxmox VM management through a Node/Express REST API and Angular UI; shipped deployment, monitoring, and secure payment features. Helped meet ISO 20022 security audit requirements.</p></div>
-						<div class="resume-entry"><div class="resume-role"><strong>Mobile Developer Intern</strong><time>Jan–May 2024</time></div><p class="resume-org">Oriso Solutions</p><p>Developed a cross-platform babysitter app with Stripe payments and Trustii identity and background checks.</p></div>
-						<div class="resume-entry"><div class="resume-role"><strong>Software Engineering Intern</strong><time>Jun–Aug 2023</time></div><p class="resume-org">PTC · ThingWorx</p><p>Developed an industrial IoT backend for equipment data and alerts; used Java, Prometheus, Grafana, Docker, and JMeter.</p></div>
+					<div class="resume-tabs" role="tablist" aria-label="Choose a resume focus">
+						<button class="resume-tab" id="resume-web-tab" role="tab" aria-controls="resume-web" aria-selected="false" tabindex="-1" data-target="resume-web" data-focus="WEB">WEB</button>
+						<button class="resume-tab" id="resume-mobile-tab" role="tab" aria-controls="resume-mobile" aria-selected="false" tabindex="-1" data-target="resume-mobile" data-focus="MOBILE">MOBILE</button>
+						<button class="resume-tab" id="resume-game-tab" role="tab" aria-controls="resume-game" aria-selected="false" tabindex="-1" data-target="resume-game" data-focus="GAME">GAME</button>
+						<button class="resume-tab" id="resume-security-tab" role="tab" aria-controls="resume-security" aria-selected="false" tabindex="-1" data-target="resume-security" data-focus="SECURITY">SECURITY</button>
+						<button class="resume-tab active" id="resume-security-engineer-tab" role="tab" aria-controls="resume-security-engineer" aria-selected="true" tabindex="0" data-target="resume-security-engineer" data-focus="SECURITY ENGINEER">SECURITY ENGINEER</button>
 					</div>
-					<div class="resume-bottom"><div class="resume-section"><p class="eyebrow">EDUCATION</p><p><b>DEC, Computer Science</b> · John Abbott College, 2024</p><p>High School Diploma · Bourget College, 2019</p></div><div class="resume-section"><p class="eyebrow">SELECTED PROJECT</p><p><b>Chase</b> · Released Dec 2025<br>Unreal Engine 5 · C++</p></div></div>
-					<div class="resume-links"><a href="https://github.com/yorick1125" target="_blank" rel="noopener noreferrer">GITHUB</a><a href="https://www.linkedin.com/in/yorick-ntwari-niyonkuru-2a0a911a1/" target="_blank" rel="noopener noreferrer">LINKEDIN</a><a href="assets/downloads/Resume.pdf" target="_blank" rel="noopener noreferrer">FULL RESUME PDF ↗</a></div>
+					<section class="resume-panel" id="resume-web" role="tabpanel" aria-labelledby="resume-web-tab" tabindex="0" hidden>
+						<p class="resume-summary">Full-stack developer building useful web products and cloud services across Angular, Node.js, React, WordPress, Laravel, and ASP.NET MVC.</p>
+						<div class="resume-section"><p class="eyebrow">TECHNICAL SKILLS</p><p class="resume-skills"><b>Languages</b> JavaScript, TypeScript, PHP, C#<br><b>Web</b> Angular, Node.js, Express, React, WordPress, Laravel, ASP.NET MVC<br><b>Data &amp; tools</b> MongoDB, SQL, REST APIs, Git, Docker, Linux</p></div>
+						<div class="resume-section"><p class="eyebrow">WORK</p>
+							<div class="resume-entry"><div class="resume-role"><strong>Full Stack Cloud Developer</strong><time>May 2024–Feb 2026</time></div><p class="resume-org">Oriso Solutions · IC3</p><p>Built cloud management features with Proxmox integrations, Node/Express REST APIs, Angular interfaces, deployment workflows, monitoring, and payment processing.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Front-End Developer</strong><time>Dec 2020–Jan 2021</time></div><p class="resume-org">Maison Shalom Foundation</p><p>Built the React donation page prototype for the Oasis of Peace school fundraiser, later redesigned in WordPress. The campaign has raised more than $700,000.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Rocketdicer</strong><time>2023</time></div><p class="resume-org">Laravel · PHP · Financial data</p><p>Built a market analysis tool for traders who need timely economic data.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Pokédex &amp; Music Streaming Web App</strong><time>2021–2022</time></div><p class="resume-org">Angular · TypeScript · ASP.NET MVC</p><p>Created a searchable creature encyclopedia and an MVC music streaming website.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Software Engineering Intern</strong><time>Jun–Aug 2023</time></div><p class="resume-org">PTC · ThingWorx</p><p>Worked on industrial IoT backend services for equipment data and alerts, with performance testing and monitoring.</p></div>
+						</div>
+						<div class="resume-section"><p class="eyebrow">EDUCATION</p><p class="resume-education"><b>DEC, Computer Science</b> · John Abbott College, 2024<br>High School Diploma · Bourget College, 2019</p></div>
+					</section>
+					<section class="resume-panel" id="resume-mobile" role="tabpanel" aria-labelledby="resume-mobile-tab" tabindex="0" hidden>
+						<p class="resume-summary">Mobile developer experienced with cross-platform app features, Android study tools, identity verification, and payment integrations.</p>
+						<div class="resume-section"><p class="eyebrow">TECHNICAL SKILLS</p><p class="resume-skills"><b>Mobile</b> Android, cross-platform development, Bubble.io<br><b>Languages</b> JavaScript, C#<br><b>Integrations</b> Stripe, Trustii, REST APIs, SQLite</p></div>
+						<div class="resume-section"><p class="eyebrow">WORK</p>
+							<div class="resume-entry"><div class="resume-role"><strong>Mobile Developer Intern</strong><time>Jan–May 2024</time></div><p class="resume-org">Oriso Solutions</p><p>Developed a cross-platform app connecting parents with babysitters, including Stripe payments and Trustii identity and background checks.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Android Flashcards Study App</strong><time>2021</time></div><p class="resume-org">Team of four · Android</p><p>Worked with a four-person team to build an Android version of a study app first developed for desktop in WPF.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>WPF Flashcards App</strong><time>2020–2021</time></div><p class="resume-org">C# · WPF · Database support</p><p>Built and expanded a desktop study app, adding database support for study data.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Full Stack Cloud Developer</strong><time>May 2024–Feb 2026</time></div><p class="resume-org">Oriso Solutions · IC3</p><p>Built REST API and Angular features for cloud management, resource monitoring, deployment workflows, and secure payment processing.</p></div>
+						</div>
+						<div class="resume-section"><p class="eyebrow">EDUCATION</p><p class="resume-education"><b>DEC, Computer Science</b> · John Abbott College, 2024<br>Coursework included cross-platform mobile development, databases, and software engineering.</p></div>
+					</section>
+					<section class="resume-panel" id="resume-game" role="tabpanel" aria-labelledby="resume-game-tab" tabindex="0" hidden>
+						<p class="resume-summary">Game developer creating playable worlds and systems, from a released Unreal Engine survival game to browser, Godot, Unity, and Pygame projects.</p>
+						<div class="resume-section"><p class="eyebrow">TECHNICAL SKILLS</p><p class="resume-skills"><b>Engines</b> Unreal Engine 5, Godot, Unity<br><b>Languages</b> C++, C#, Python, JavaScript<br><b>Game systems</b> Player controls, combat, AI experiments, level design, animation</p></div>
+						<div class="resume-section"><p class="eyebrow">WORK</p>
+							<div class="resume-entry"><div class="resume-role"><strong>Chase</strong><time>Released Dec 2025</time></div><p class="resume-org">Unreal Engine 5 · C++</p><p>Released a 3D survival game on itch.io about hunting, crafting, and surviving after a plane crash.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Darwin’s Garden</strong><time>Released Nov 2026</time></div><p class="resume-org">Godot · HTML5</p><p>Published a playable science and gardening game with seed gathering, crafting, and plant growth experiments.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Bombo Fighterz</strong><time>2021</time></div><p class="resume-org">HTML · CSS · JavaScript · Local multiplayer</p><p>Built a browser fighting game for local multiplayer with Vathusan Vimalarajan.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Diamond Adventure &amp; Forest Invaders</strong><time>2021</time></div><p class="resume-org">Python · Pygame</p><p>Created 2D games with animated characters, player controls, platforming, and enemy waves; also built a tile-based level editor.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Unity Game &amp; Impossible Game AI</strong><time>2019–2022</time></div><p class="resume-org">Unity · C#</p><p>Completed an early Unity project and built a console game mode where AI plays against itself.</p></div>
+						</div>
+						<div class="resume-section"><p class="eyebrow">EDUCATION</p><p class="resume-education"><b>DEC, Computer Science</b> · John Abbott College, 2024</p></div>
+					</section>
+					<section class="resume-panel" id="resume-security" role="tabpanel" aria-labelledby="resume-security-tab" tabindex="0" hidden>
+						<p class="resume-summary">Software developer focused on application security, safer integrations, Linux systems, and practical security learning through Hack The Box.</p>
+						<div class="resume-section"><p class="eyebrow">SECURITY &amp; TECHNICAL SKILLS</p><p class="resume-skills"><b>Security</b> Secure coding, web vulnerability scanning, identity verification, payment security<br><b>Languages</b> Python, Bash, JavaScript, TypeScript<br><b>Platforms</b> Linux, Hack The Box · Professional rank, level 47</p></div>
+						<div class="resume-section"><p class="eyebrow">WORK</p>
+							<div class="resume-entry"><div class="resume-role"><strong>Full Stack Cloud Developer</strong><time>May 2024–Feb 2026</time></div><p class="resume-org">Oriso Solutions · IC3</p><p>Built cloud management software and secure payment features; applied secure coding practices to help meet ISO 20022 security audit requirements.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Web Security Vulnerability Scanner</strong><time>Academic project</time></div><p class="resume-org">Python · Bash</p><p>Wrote a script to check web servers for common security issues.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Babysitter Connection App</strong><time>2024</time></div><p class="resume-org">Oriso Solutions · Cross-platform app</p><p>Integrated Stripe payments and Trustii identity and background checks into an app connecting parents with babysitters.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Software Engineering Intern</strong><time>Jun–Aug 2023</time></div><p class="resume-org">PTC · ThingWorx</p><p>Worked on industrial IoT backend services for equipment data and alerts, including performance testing and monitoring.</p></div>
+						</div>
+						<div class="resume-section"><p class="eyebrow">EDUCATION</p><p class="resume-education"><b>DEC, Computer Science</b> · John Abbott College, 2024<br>Coursework included cybersecurity, networking, operating systems, and IoT.</p></div>
+					</section>
+					<section class="resume-panel" id="resume-security-engineer" role="tabpanel" aria-labelledby="resume-security-engineer-tab" tabindex="0">
+						<p class="resume-summary">Security-focused software developer applying secure coding, application security fundamentals, and safer integrations to cloud and web products.</p>
+						<div class="resume-section"><p class="eyebrow">SECURITY &amp; TECHNICAL SKILLS</p><p class="resume-skills"><b>Security</b> Secure coding, web vulnerability scanning, identity verification, payment security<br><b>Languages</b> Python, Bash, JavaScript, TypeScript<br><b>Platforms</b> Linux, Hack The Box · Professional rank, level 47</p></div>
+						<div class="resume-section"><p class="eyebrow">WORK</p>
+							<div class="resume-entry"><div class="resume-role"><strong>Full Stack Cloud Developer</strong><time>May 2024–Feb 2026</time></div><p class="resume-org">Oriso Solutions · IC3</p><p>Built cloud management software and secure payment features; applied secure coding practices to help meet ISO 20022 security audit requirements.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Web Security Vulnerability Scanner</strong><time>Academic project</time></div><p class="resume-org">Python · Bash</p><p>Wrote a script to check web servers for common security issues.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Mobile Developer Intern</strong><time>Jan–May 2024</time></div><p class="resume-org">Oriso Solutions</p><p>Built a cross-platform babysitter app with Stripe payments and Trustii identity and background checks.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>Software Engineering Intern</strong><time>Jun–Aug 2023</time></div><p class="resume-org">PTC · ThingWorx</p><p>Worked on industrial IoT backend services for equipment data and alerts, including performance testing and monitoring.</p></div>
+							<div class="resume-entry"><div class="resume-role"><strong>IT Intern</strong><time>Jun 2020</time></div><p class="resume-org">Oriso Solutions</p><p>Maintained and reimaged office systems and troubleshot Windows and Linux computers.</p></div>
+						</div>
+						<div class="resume-section"><p class="eyebrow">EDUCATION</p><p class="resume-education"><b>DEC, Computer Science</b> · John Abbott College, 2024<br>High School Diploma · Bourget College, 2019</p></div>
+					</section>
+					<div class="resume-links"><a href="https://github.com/yorick1125" target="_blank" rel="noopener noreferrer">GITHUB</a><a href="https://www.linkedin.com/in/yorick-ntwari-niyonkuru-2a0a911a1/" target="_blank" rel="noopener noreferrer">LINKEDIN</a></div>
 				</article>
 
 				<div class="status-card markets">

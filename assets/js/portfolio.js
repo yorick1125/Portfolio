@@ -1,31 +1,48 @@
 document.addEventListener('DOMContentLoaded', () => {
-	const tabs = document.querySelectorAll('.project-tab');
-	const groups = document.querySelectorAll('.project-group');
-	const statusCards = [...document.querySelectorAll('.status-grid .status-card')];
-	const equalizeStatusCards = () => {
-		if (!statusCards.length) return;
-		statusCards.forEach((card) => { card.style.minHeight = ''; });
-		const tallest = Math.ceil(Math.max(...statusCards.map((card) => card.getBoundingClientRect().height)));
-		statusCards.forEach((card) => { card.style.minHeight = `${tallest}px`; });
-	};
-	let resizeFrame;
-	const scheduleStatusCardSizing = () => {
-		cancelAnimationFrame(resizeFrame);
-		resizeFrame = requestAnimationFrame(equalizeStatusCards);
-	};
-	scheduleStatusCardSizing();
-	window.addEventListener('resize', scheduleStatusCardSizing, { passive: true });
-	if (document.fonts?.ready) document.fonts.ready.then(scheduleStatusCardSizing);
+	const projectTabs = [...document.querySelectorAll('.project-tab')];
+	const projectGroups = [...document.querySelectorAll('.project-group')];
+	const resumeTabs = [...document.querySelectorAll('.resume-tab')];
+	const resumePanels = [...document.querySelectorAll('.resume-panel')];
+	const resumeFocus = document.querySelector('#resume-focus');
 
-	tabs.forEach((tab) => {
+	const selectResumeTab = (tab, moveFocus = false) => {
+		const target = tab.dataset.target;
+		resumeTabs.forEach((item) => {
+			const selected = item === tab;
+			item.classList.toggle('active', selected);
+			item.setAttribute('aria-selected', String(selected));
+			item.tabIndex = selected ? 0 : -1;
+		});
+		resumePanels.forEach((panel) => {
+			panel.hidden = panel.id !== target;
+		});
+		if (resumeFocus) resumeFocus.textContent = tab.dataset.focus;
+		if (moveFocus) tab.focus();
+	};
+
+	resumeTabs.forEach((tab, index) => {
+		tab.addEventListener('click', () => selectResumeTab(tab));
+		tab.addEventListener('keydown', (event) => {
+			let nextIndex;
+			if (event.key === 'ArrowRight') nextIndex = (index + 1) % resumeTabs.length;
+			else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + resumeTabs.length) % resumeTabs.length;
+			else if (event.key === 'Home') nextIndex = 0;
+			else if (event.key === 'End') nextIndex = resumeTabs.length - 1;
+			else return;
+			event.preventDefault();
+			selectResumeTab(resumeTabs[nextIndex], true);
+		});
+	});
+
+	projectTabs.forEach((tab) => {
 		tab.addEventListener('click', () => {
 			const target = tab.dataset.target;
-			tabs.forEach((item) => {
+			projectTabs.forEach((item) => {
 				const selected = item === tab;
 				item.classList.toggle('active', selected);
 				item.setAttribute('aria-selected', String(selected));
 			});
-			groups.forEach((group) => {
+			projectGroups.forEach((group) => {
 				const selected = group.id === target;
 				group.classList.toggle('active', selected);
 				group.hidden = !selected;
