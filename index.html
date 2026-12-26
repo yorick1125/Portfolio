@@ -13,7 +13,7 @@
 		<header class="topbar">
 			<a class="wordmark" href="index.html"><span class="wordmark-mark">YN</span><span>YORICK <b>NTWARI</b></span></a>
 			<nav aria-label="Main navigation">
-				<a class="active" href="#status">Status</a><a href="#resume">Resume</a><a href="#admin">Admin</a>
+				<a class="active" href="#status">Status</a><a href="#resume">Resume</a><a href="#stats">Players &amp; revenue</a>
 			</nav>
 			<a class="top-link" href="https://www.linkedin.com/in/yorick-ntwari-niyonkuru-2a0a911a1/" target="_blank" rel="noopener noreferrer">AVAILABLE FOR OPPORTUNITIES <i></i></a>
 		</header>
@@ -129,26 +129,18 @@
 				</div>
 			</section>
 
-			<section class="admin-section" id="admin" aria-labelledby="admin-title">
-				<div class="section-heading"><div><p class="eyebrow">UTOPAI <span class="separator">/</span> PRIVATE</p><h2 id="admin-title">ADMIN <span>PANEL</span></h2></div><span class="section-count" id="admin-status" role="status"></span></div>
-				<form class="admin-login" id="admin-login">
-					<label for="admin-password">Log in to see the numbers</label>
-					<input type="text" value="admin" autocomplete="username" hidden>
-					<div><input id="admin-password" type="password" placeholder="Password" autocomplete="current-password" required><button type="submit">LOG IN</button></div>
-					<p id="admin-error" role="alert"></p>
-				</form>
-				<div id="admin-panel" hidden>
-					<div class="admin-stats">
-						<div class="admin-stat"><p class="eyebrow">TOTAL PLAYERS</p><strong id="admin-players">-</strong></div>
-						<div class="admin-stat"><p class="eyebrow">TOTAL REVENUE</p><strong id="admin-revenue">-</strong><p id="admin-note"></p></div>
-					</div>
-					<div class="admin-actions"><button type="button" id="admin-refresh">REFRESH</button><button type="button" id="admin-logout">LOG OUT</button></div>
+			<section class="stats-section" id="stats" aria-labelledby="stats-title">
+				<div class="section-heading"><div><p class="eyebrow">UTOPAI <span class="separator">/</span> LIVE</p><h2 id="stats-title">MY GAMES <span>IN NUMBERS</span></h2></div></div>
+				<div class="stats-grid" id="stats-grid" aria-live="polite">
+					<div class="stat"><p class="eyebrow">TOTAL PLAYERS</p><strong id="stats-players">-</strong></div>
+					<div class="stat"><p class="eyebrow">TOTAL REVENUE</p><strong id="stats-revenue">-</strong><p>USD, from my games</p></div>
 				</div>
+				<p class="stats-note" id="stats-note"></p>
 			</section>
 		</main>
 		<footer class="footer"><span>© YORICK-NTWARI NIYONKURU</span><span>BUILT WITH CURIOSITY <b>◆</b></span><div><a href="https://github.com/yorick1125">GITHUB</a><a href="https://www.linkedin.com/in/yorick-ntwari-niyonkuru-2a0a911a1/">LINKEDIN</a></div></footer>
 	</div>
 	<script src="assets/js/portfolio.js"></script>
-	<script src="assets/js/admin.js"></script>
+	<script src="assets/js/stats.js"></script>
 </body>
 </html>
