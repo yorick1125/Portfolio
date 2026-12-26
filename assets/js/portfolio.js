@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-	const projectTabs = [...document.querySelectorAll('.project-tab')];
-	const projectGroups = [...document.querySelectorAll('.project-group')];
 	const resumeTabs = [...document.querySelectorAll('.resume-tab')];
 	const resumePanels = [...document.querySelectorAll('.resume-panel')];
 	const resumeFocus = document.querySelector('#resume-focus');
@@ -31,22 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
 			else return;
 			event.preventDefault();
 			selectResumeTab(resumeTabs[nextIndex], true);
-		});
-	});
-
-	projectTabs.forEach((tab) => {
-		tab.addEventListener('click', () => {
-			const target = tab.dataset.target;
-			projectTabs.forEach((item) => {
-				const selected = item === tab;
-				item.classList.toggle('active', selected);
-				item.setAttribute('aria-selected', String(selected));
-			});
-			projectGroups.forEach((group) => {
-				const selected = group.id === target;
-				group.classList.toggle('active', selected);
-				group.hidden = !selected;
-			});
 		});
 	});
 });
