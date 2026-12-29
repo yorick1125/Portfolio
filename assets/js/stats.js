@@ -1,6 +1,7 @@
 // Public totals for the UtopAi games: players and revenue. The server shares only these two numbers without a password.
 // Sales come in US and Canadian dollars; the page shows one total in Canadian dollars at the latest daily exchange rate.
-// When a live number can't be read, the last saved one is shown (assets/data/stats.json, saved daily by a GitHub workflow).
+// When a live number can't be read, the last saved one is shown: the server keeps its own, this browser remembers what it saw
+// last, and assets/data/stats.json holds a copy (tools/save-numbers.mjs refreshes it).
 const FALLBACK_CAD = 1.44; // CAD per USD, Dec 2026: only used when the rate can't be loaded
 const load = async (url, ms) => {
 	const response = await fetch(url, { signal: AbortSignal.timeout(ms) });
@@ -25,13 +26,21 @@ const isMoney = (revenue) => !!revenue && typeof revenue === 'object';
 	let live = {};
 	try { live = await load('https://wkjmqtanrbowngbsfqlw.supabase.co/functions/v1/admin-stats?public=1', 8000); } catch { /* the saved numbers below */ }
 	const players = Number.isFinite(live.players), revenue = isMoney(live.revenue);
-	if (players && revenue) return show(live);
-	try {
-		const saved = await load('assets/data/stats.json', 8000);
-		await show({ players: players ? live.players : saved.players, revenue: revenue ? live.revenue : saved.revenue });
-		$('note').textContent = 'Last saved numbers, ' + new Date(saved.saved).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }) + '.';
-	} catch {
-		await show(live);
-		$('note').textContent = 'Live numbers are unavailable right now.';
+	const savedOn = (date) => { $('note').textContent = 'Last saved numbers, ' + new Date(date).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }) + '.'; };
+	if (players && revenue) {
+		if (live.saved) savedOn(live.saved);
+		else try { localStorage.setItem('utopai_numbers', JSON.stringify({ players: live.players, revenue: live.revenue, saved: new Date().toISOString() })); } catch { /* private window */ }
+		return show(live);
 	}
+	const copies = [];
+	try { copies.push(JSON.parse(localStorage.getItem('utopai_numbers'))); } catch { /* nothing remembered */ }
+	try { copies.push(await load('assets/data/stats.json', 8000)); } catch { /* no copy on the site */ }
+	const saved = copies.filter((copy) => copy && Date.parse(copy.saved)).sort((a, b) => Date.parse(b.saved) - Date.parse(a.saved));
+	const last = {
+		players: players ? live.players : saved.find((copy) => Number.isFinite(copy.players))?.players,
+		revenue: revenue ? live.revenue : saved.find((copy) => isMoney(copy.revenue))?.revenue,
+	};
+	await show(last);
+	if (saved.length) savedOn(saved[0].saved);
+	else $('note').textContent = 'Live numbers are unavailable right now.';
 })();

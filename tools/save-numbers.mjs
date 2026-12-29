@@ -1,6 +1,7 @@
-// Saves the last good "total customers" and "total revenue" in assets/data/stats.json, once a day.
+// Saves the last good "total customers" and "total revenue" in assets/data/stats.json. Run: node tools/save-numbers.mjs, then push.
 // The page shows them when the live ones can't be read. A number that can't be read keeps its last saved value.
 import fs from 'node:fs';
+fs.mkdirSync('assets/data', { recursive: true });
 const FILE = 'assets/data/stats.json', LIVE = process.env.STATS_URL || 'https://wkjmqtanrbowngbsfqlw.supabase.co/functions/v1/admin-stats?public=1';
 const WEEK = 7 * 24 * 3600 * 1000;
 const saved = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { players: null, revenue: null, saved: null };
