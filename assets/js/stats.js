@@ -2,6 +2,7 @@
 // Sales come in US and Canadian dollars; the page shows one total in Canadian dollars at the latest daily exchange rate.
 // When a live number can't be read, the last saved one is shown: the server keeps its own, this browser remembers what it saw
 // last, and assets/data/stats.json holds a copy (tools/save-numbers.mjs refreshes it).
+// Total revenue never shows a dash: with no number at all it stays at the $0.00 CAD written in index.html.
 const FALLBACK_CAD = 1.44; // CAD per USD, Dec 2026: only used when the rate can't be loaded
 const load = async (url, ms) => {
 	const response = await fetch(url, { signal: AbortSignal.timeout(ms) });
@@ -21,7 +22,8 @@ const isMoney = (revenue) => !!revenue && typeof revenue === 'object';
 	try { localStorage.removeItem('utopai_admin'); } catch { /* the old login saved the password here; it is not needed anymore */ }
 	const show = async ({ players, revenue }) => {
 		if (Number.isFinite(players)) $('players').textContent = players.toLocaleString('en-US');
-		if (isMoney(revenue)) $('revenue').textContent = (await inCad(revenue)).toLocaleString('en-CA', { style: 'currency', currency: 'CAD' });
+		const total = isMoney(revenue) ? await inCad(revenue) : 0;
+		$('revenue').textContent = (Number.isFinite(total) ? total : 0).toLocaleString('en-CA', { style: 'currency', currency: 'CAD' }) + ' CAD';
 	};
 	let live = {};
 	try { live = await load('https://wkjmqtanrbowngbsfqlw.supabase.co/functions/v1/admin-stats?public=1', 8000); } catch { /* the saved numbers below */ }
