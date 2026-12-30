@@ -22,3 +22,16 @@ body:not(:has(.site-shell)){background:#0b0713;color:#e3d8f4;font-family:var(--b
 .chapters-section{padding:25px 0 28px;border-bottom:1px solid #ffffff12;scroll-margin-top:16px}.chapters-group{font:600 20px var(--display);letter-spacing:.06em;color:#9d5cff;margin:0 0 10px}.chapters-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.chapters-grid+.chapters-group{margin-top:24px}.chapter{display:flex;flex-direction:column;padding:18px 20px 14px;background:linear-gradient(145deg,#160d28f5,#0f091bf2);border:1px solid #32254c}.chapter h4{font:600 25px/1.1 var(--display);letter-spacing:.035em;margin:0 0 6px;color:#f2ebfd}.chapter p:not(.eyebrow){font-size:13px;color:#a797be;margin:0 0 14px}.chapter .card-action{font-size:11px;text-decoration:none}.chapter a.card-action{min-height:44px;color:#f2ebfd}.chapter a.card-action:hover b,.chapter .card-action b{color:var(--cyan)}.chapter span.card-action{min-height:44px;color:#9485aa}
 @media(max-width:640px){.chapters-grid{grid-template-columns:1fr;gap:10px}}
 .chapter-art{display:block;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-18px -20px 16px;border-bottom:1px solid #32254c}
+
+/* Hack The Box card stays blue on the purple theme */
+.status-card.htb{--blue:#3d9dff;--cyan:#70d7ff;--accent:#3d9dff;background:linear-gradient(145deg,#101725f5,#0b1019f2);border-color:#293448}
+.status-card.htb:hover{border-color:color-mix(in srgb,var(--accent) 62%,#293448)}
+.htb .card-icon{border-color:color-mix(in srgb,var(--accent) 48%,#182230)}
+.htb .card-state{color:#728096}
+.htb h2{color:#e7edf6}
+.htb .rank-emblem{text-shadow:0 0 14px #3d9dff88}
+.htb .rank-display small{color:#79879b}
+.htb .rank-display b{color:#d9e9ff}
+.htb .card-action{color:#b7c4d5}
+.htb .meter{background:#283346}
+.htb .meter-caption{color:#75849a}
