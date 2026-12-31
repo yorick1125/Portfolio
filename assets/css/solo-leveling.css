@@ -42,3 +42,5 @@ body:not(:has(.site-shell)){background:#0b0713;color:#e3d8f4;font-family:var(--b
 .resume .card-icon{border-color:color-mix(in srgb,var(--accent) 48%,#182230)}
 .resume .card-state{color:#728096}
 .resume h2{color:#e7edf6}
+
+.wordmark-location{display:block;margin-top:3px;font:9px var(--mono);letter-spacing:.04em;opacity:.75}
